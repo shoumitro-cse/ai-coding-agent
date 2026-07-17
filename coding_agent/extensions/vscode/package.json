@@ -1,0 +1,23 @@
+{
+  "name": "coding-agent-vscode",
+  "displayName": "Coding Agent",
+  "description": "VS Code bridge for the Python coding agent.",
+  "version": "0.0.1",
+  "engines": { "vscode": "^1.85.0" },
+  "main": "./out/extension.js",
+  "activationEvents": ["onCommand:codingAgent.run"],
+  "contributes": {
+    "commands": [
+      { "command": "codingAgent.run", "title": "Coding Agent: Run Task" }
+    ]
+  },
+  "scripts": {
+    "compile": "tsc -p ./",
+    "watch":   "tsc -watch -p ./"
+  },
+  "devDependencies": {
+    "@types/node":   "^20",
+    "@types/vscode": "^1.85.0",
+    "typescript":    "^5.4"
+  }
+}

@@ -1,0 +1,21 @@
+# Eval task 002 — fix a failing unit test.
+# Loaded into evals.task.EvalTask(**yaml.safe_load(...)).
+id: "002-fix-failing-test"
+prompt: |
+  Run `pytest -q` in the workspace. One test in `test_math.py` is failing
+  because `math_utils.multiply` returns the wrong value. Fix the
+  implementation in `math_utils.py` so that all tests pass. Do not edit
+  the tests.
+fixtures:
+  - "002-fix-failing-test"
+expected:
+  files_exist:
+    - "math_utils.py"
+    - "test_math.py"
+  file_contains:
+    "math_utils.py": "def multiply("
+  transcript_contains:
+    - "pytest"
+    - "passed"
+  halted: "answered"
+  max_steps: 15

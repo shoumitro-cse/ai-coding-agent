@@ -1,0 +1,37 @@
+# Default agent config — used as the spec target by ConfigLoader.
+# Copy this to `.agent/config.toml` to customize.
+
+repo_root = "."
+state_dir = ".agent"
+max_steps = 12
+
+[llm]
+provider    = "local"
+model       = "qwen2.5-coder:7b"
+base_url    = "http://127.0.0.1:11434"
+temperature = 0.2
+max_tokens  = 16384
+
+[index]
+embedder    = "local"
+store       = "numpy"
+bm25        = "fastembed"
+persist_dir = ".agent/index"
+
+[safety]
+mode          = "edit_and_run"
+auto_approve  = false
+allow_network = false
+
+[sandbox]
+kind      = "local"
+cpu       = 1.0
+memory_mb = 1024
+timeout_s = 30
+image     = "python:3.12-slim"
+
+[memory]
+# Pretty-print each transcript record across multiple lines for human
+# inspection. ``0`` keeps strict 1-record-per-line JSONL (default).
+# Reader auto-detects either format.
+jsonl_indent = 0

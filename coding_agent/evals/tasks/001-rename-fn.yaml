@@ -1,0 +1,20 @@
+# Eval task 001 — rename a function across a small fixture repo.
+# Loaded into evals.task.EvalTask(**yaml.safe_load(...)).
+id: "001-rename-fn"
+prompt: |
+  In the file `calc.py`, rename the function `add` to `sum_two`.
+  Update every call site in the repo (including `main.py` and any tests)
+  so that the project still runs. Do not change behaviour.
+fixtures:
+  - "001-rename-fn"
+expected:
+  files_exist:
+    - "calc.py"
+    - "main.py"
+  file_contains:
+    "calc.py": "def sum_two("
+    "main.py": "sum_two("
+  transcript_contains:
+    - "sum_two"
+  halted: "answered"
+  max_steps: 12
